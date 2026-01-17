@@ -1,0 +1,133 @@
+/* ===== Мобильная панель фильтров ===== */
+.mobile-filters {
+    background-color: #4E148C;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 20px;
+  }
+  
+  .mobile-filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  .filters-text {
+    font-size: 14px;
+  }
+  
+  .toggle-btn {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  /* Верхняя строка */
+  .mobile-filters-bar {
+    background: #4E148C;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .mobile-filters-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+  
+  .mobile-filters-toggle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  
+  /* ===== ВЫПАДАЮЩИЙ БЛОК ===== */
+  .mobile-filters-content {
+    display: flex;
+    gap: 40px;
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    flex-wrap: wrap; /* <<< исправлено: чтобы несколько выбранных чекбоксов не ломали layout */
+  }
+  
+  .filters-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .filters-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  
+  .filters-column label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+  }
+  
+  .filters-column input[type="checkbox"],
+  .filters-column input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #fff; /* делаем галочку белой */
+  }
+  
+  /* ===== ПЕРЕСТРОЙКА SidebarFilters ===== */
+  @media (max-width: 768px) {
+    /* содержимое мобильной панели */
+    .mobile-filters-content .filters {
+      flex-direction: row;
+      gap: 40px;
+    }
+  
+    .mobile-filters-content .filter-block {
+      background: transparent;
+      padding: 0;
+    }
+  
+    /* Заголовки */
+    .mobile-filters-content .filter-title {
+      color: #FFFFFF;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+  
+    /* Элементы */
+    .mobile-filters-content .filter-item {
+      color: #FFFFFF;
+      margin-left: 0;
+    }
+  
+    /* Чекбоксы */
+    .mobile-filters-content .custom-checkbox {
+      border-color: #FFFFFF;
+      background: transparent;
+    }
+  
+    .mobile-filters-content
+      .filter-checkbox:checked
+      + .custom-checkbox {
+      background-image: url('/src/assets/icons/check-white.svg');
+    }
+  
+    .mobile-filters-content
+      .filter-checkbox:checked
+      + .checkbox-round::after {
+      background-color: #FFFFFF;
+    }
+  }
+  

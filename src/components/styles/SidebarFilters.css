@@ -1,0 +1,116 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 47px;
+}
+
+.filter-block {
+  background: #e8ebf2;
+  border-radius: 10px;
+  padding: 19px;
+}
+
+.filter-title {
+  margin-bottom: 26px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #4e148c;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  margin-left: 23px;
+  color: #858AE3;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.filter-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.custom-checkbox {
+  width: 21px;
+  height: 21px;
+  border: 1px solid #4e148c;
+  border-radius: 4px;
+  background-color: #e8ebf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.filter-checkbox:checked + .custom-checkbox {
+  border-color: #4e148c;
+  background-image: url('/src/assets/icons/check.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Стили для круглых чекбоксов с точкой */
+.checkbox-round {
+  border-radius: 50%;
+}
+
+.filter-checkbox:checked + .checkbox-round {
+  background-color: #e8ebf2;
+  background-image: none; /* Убираем галочку для круглых чекбоксов */
+}
+
+.filter-checkbox:checked + .checkbox-round::after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  background-color: #4e148c;
+  border-radius: 50%;
+}
+
+/* Состояние при наведении для всех чекбоксов */
+.filter-item:hover .custom-checkbox {
+  border-color: #858AE3;
+  background-color: #f0f2f8;
+}
+
+.filter-item:hover .checkbox-round {
+  border-color: #858AE3;
+}
+
+/* Активное состояние для круглых чекбоксов */
+.filter-item:hover .filter-checkbox:checked + .checkbox-round {
+  border-color: #4e148c;
+}
+
+.filter-item:hover .filter-checkbox:checked + .checkbox-round::after {
+  background-color: #4e148c;
+}
+
+/* Для отступов и выравнивания */
+.filter-item {
+  position: relative; /* Для позиционирования кастомного чекбокса */
+}
+
+.custom-checkbox {
+  position: relative; /* Для позиционирования псевдоэлемента */
+  flex-shrink: 0; /* Чтобы не сжимался */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .checkbox-round {
+    width: 19px;
+    height: 19px;
+  }
+  
+  .filter-checkbox:checked + .checkbox-round::after {
+    width: 9px;
+    height: 9px;
+  }
+}
