@@ -198,13 +198,28 @@ ul {
     display: block;
   }
 
+  .header-title{
+    display: none;
+  }
+
+  .header-logo{
+    justify-content: center;
+  }
+
+  .header-logo-img{
+    width: 57px;
+    height: 46px;
+  }
+
   .ticket-card {
     padding: 20px;
   }
 
   .ticket-info {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 120px;
   }
 
   .ticket-price {
@@ -212,8 +227,8 @@ ul {
   }
 
   .ticket-company-logo {
-    width: 120px;
-    height: 32px;
+    width: 150px;
+    height: 50px;
   }
 
   .load-more-btn {

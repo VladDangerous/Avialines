@@ -14,6 +14,6 @@ export interface TicketTime {
     duration: number;
     date: string;
     connectionAmount: number | null;
-    logo?: string;
+    logo: string;
   }
   
